@@ -1,0 +1,12 @@
+# SQLite database
+*.db
+
+# SQLite Browser project files
+*.sqbpro
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Spyder
+.spyproject/
