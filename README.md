@@ -1,4 +1,4 @@
-\# Atletiek applicatie
+# Atletiek applicatie
 
 
 
@@ -6,27 +6,27 @@ Command-line applicatie om atleten, wedstrijden en resultaten in de atletiek bij
 
 
 
-\## Functionaliteiten
+## Functionaliteiten
 
 
 
-\- Atleten tonen en zoeken
+- Atleten tonen en zoeken
 
-\- Atleten toevoegen en hun club wijzigen
+- Atleten toevoegen en hun club wijzigen
 
-\- Resultaten toevoegen aan een wedstrijd
+- Resultaten toevoegen aan een wedstrijd
 
-\- Persoonlijke records per discipline tonen
+- Persoonlijke records per discipline tonen
 
-\- Rapport van alle resultaten exporteren naar CSV
-
-
-
-\## Databasestructuur
+- Rapport van alle resultaten exporteren naar CSV
 
 
 
-\### Tabel: atleten
+## Databasestructuur
+
+
+
+### Tabel: atleten
 
 
 
@@ -46,7 +46,7 @@ Command-line applicatie om atleten, wedstrijden en resultaten in de atletiek bij
 
 
 
-\### Tabel: wedstrijden
+### Tabel: wedstrijden
 
 
 
@@ -64,7 +64,7 @@ Command-line applicatie om atleten, wedstrijden en resultaten in de atletiek bij
 
 
 
-\### Tabel: resultaten
+### Tabel: resultaten
 
 
 
