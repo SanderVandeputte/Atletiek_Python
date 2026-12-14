@@ -5,7 +5,10 @@ Created on Mon Dec 14 14:35:39 2026
 @author: sande
 """
 
-from ui_layer.cli import toon_atleet
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 
-if __name__ == "__main__":
-    toon_atleet()
+load_dotenv(Path(__file__).parent / ".env")         # Leest het .env-bestand naast main.py in
+
+print(os.environ["DB_DATABASE"])
