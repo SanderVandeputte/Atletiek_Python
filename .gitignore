@@ -21,9 +21,5 @@ settings.py
 *.sqbpro
 *.db-journal
 
-# Python cache
-__pycache__/
-*.pyc
-
 # Spyder
 .spyproject/
