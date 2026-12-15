@@ -1,45 +1,49 @@
 # -*- coding: utf-8 -*-
 """
-Created on Mon Dec 14 15:11:44 2026
+Created on Tue Dec 15 08:12:06 2026
 
 @author: sande
 """
 
+import os
 import sqlite3
 
-import config
+from domain_layer.klasses import Atleet
 
 
-def connect_db() -> sqlite3.Connection:
-    conn = sqlite3.connect(config.DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+def verbind():
+    pad = os.environ["DB_DATABASE"]   # komt uit je .env-bestand
+    return sqlite3.connect(pad)
 
 
-def create_schema() -> None:
-    conn = connect_db()
-    conn.executescript("""
-        CREATE TABLE IF NOT EXISTS athletes (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            first_name TEXT NOT NULL,
-            last_name TEXT NOT NULL,
-            birth_date TEXT,
-            club TEXT
-        );
-        CREATE TABLE IF NOT EXISTS competitions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            date TEXT NOT NULL,
-            location TEXT
-        );
-        CREATE TABLE IF NOT EXISTS results (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            athlete_id INTEGER NOT NULL REFERENCES athletes(id),
-            competition_id INTEGER NOT NULL REFERENCES competitions(id),
-            event TEXT NOT NULL,
-            mark REAL NOT NULL,
-            unit TEXT NOT NULL CHECK (unit IN ('s', 'm'))
-        );
-    """)
-    conn.commit()
+def alle_atleten():
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT atleet_id, voornaam, achternaam, geboortedatum, club "
+        "FROM atleten ORDER BY achternaam, voornaam"
+    )
+    rijen = cursor.fetchall()
     conn.close()
+    atleten = []
+    for rij in rijen:
+        atleet = Atleet(*rij)
+        atleten.append(atleet)
+    return atleten
+
+def zoek_atleten(naam):
+    conn = verbind()
+    cursor = conn.cursor()
+    gegeven = f"%{naam}%"
+    cursor.execute(
+        "SELECT atleet_id, voornaam, achternaam, geboortedatum, club "
+        "FROM atleten WHERE voornaam LIKE ? OR achternaam LIKE ? OR club LIKE ?",
+        (gegeven, gegeven, gegeven),
+    )
+    rijen = cursor.fetchall()
+    conn.close()
+    atleten = []
+    for rij in rijen:
+        atleet = Atleet(*rij)
+        atleten.append(atleet)
+    return atleten

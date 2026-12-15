@@ -1,4 +1,6 @@
-from .atleet_repository import connect_db
-from .queries import get_atleet
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Dec 15 08:14:06 2026
 
-__all__ = ['connect_db', 'get_atleet']
+@author: sande
+"""
