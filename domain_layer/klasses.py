@@ -24,8 +24,9 @@ class Atleet:
 class Wedstrijd:
     id: int
     naam: str
-    datum: str
     locatie: str
+    datum: str
+
 
 
 @dataclass

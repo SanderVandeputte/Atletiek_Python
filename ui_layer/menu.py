@@ -15,6 +15,13 @@ def toon_atleten(atleten):
         print(f"  [{atleet.id}] {atleet.volledige_naam()} ({atleet.geboortedatum}) - {atleet.club}")
 
 
+def toon_wedstrijden(wedstrijden):
+    if len(wedstrijden) == 0:
+        print("geen wedstrijden gevonden.")
+    for wedstrijd in wedstrijden:
+        print (f" [{wedstrijd.id}] {wedstrijd.naam} {wedstrijd.locatie} {wedstrijd.datum}")
+
+
 def toon_alle_atleten():
     toon_atleten(service.lijst_atleten())
 
@@ -22,11 +29,16 @@ def toon_alle_atleten():
 def zoek_atleet():
     zoekterm = input("Zoekterm (naam of club): ")
     toon_atleten(service.zoek_atleten(zoekterm))
+    
+def toon_alle_wedstrijden():
+    toon_wedstrijden(service.lijst_wedstrijden())
+    
 
 
 MENU = {
     "1": ("Alle atleten tonen", toon_alle_atleten),
     "2": ("Atleet zoeken", zoek_atleet),
+    "3": ("Alle wedstrijden tonen", toon_alle_wedstrijden),
 }
 
 

@@ -9,6 +9,7 @@ import os
 import sqlite3
 
 from domain_layer.klasses import Atleet
+from domain_layer.klasses import Wedstrijd
 
 
 def verbind():
@@ -47,3 +48,21 @@ def zoek_atleten(naam):
         atleet = Atleet(*rij)
         atleten.append(atleet)
     return atleten
+
+
+
+
+def alle_wedstrijden():
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT wedstrijd_id, naam, locatie, datum "
+        "FROM wedstrijden ORDER BY wedstrijd_id"
+    )
+    rijen = cursor.fetchall()
+    conn.close()
+    wedstrijden = []
+    for rij in rijen:
+        wedstrijd = Wedstrijd(*rij)
+        wedstrijden.append(wedstrijd)
+    return wedstrijden
