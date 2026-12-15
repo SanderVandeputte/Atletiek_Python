@@ -37,3 +37,14 @@ class Resultaat:
     discipline: str   
     prestatie: float  
     eenheid: str      
+    
+    
+@dataclass
+class ResultaatInfo:
+    id: int
+    voornaam: str
+    achternaam: str
+    wedstrijdnaam: str
+    discipline: str
+    prestatie: float
+    eenheid: str

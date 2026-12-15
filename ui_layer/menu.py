@@ -12,7 +12,7 @@ def toon_atleten(atleten):
     if len(atleten) == 0:
         print("Geen atleten gevonden.")
     for atleet in atleten:
-        print(f"  [{atleet.id}] {atleet.volledige_naam()} ({atleet.geboortedatum}) - {atleet.club}")
+        print(f"  [{atleet.id}] {atleet.volledige_naam()} ({atleet.geboortedatum}) {atleet.club}")
 
 
 def toon_wedstrijden(wedstrijden):
@@ -20,6 +20,14 @@ def toon_wedstrijden(wedstrijden):
         print("geen wedstrijden gevonden.")
     for wedstrijd in wedstrijden:
         print (f" [{wedstrijd.id}] {wedstrijd.naam} {wedstrijd.locatie} {wedstrijd.datum}")
+
+
+def toon_resultaten(resultaten):
+    if len(resultaten) == 0:
+        print("Geen resultaten gevonden.")
+
+    for resultaat in resultaten:
+        print(f"[{resultaat.id}] {resultaat.voornaam} {resultaat.achternaam} - {resultaat.wedstrijdnaam} - {resultaat.discipline}: {resultaat.prestatie} {resultaat.eenheid}")
 
 
 def toon_alle_atleten():
@@ -45,13 +53,20 @@ def zoek_wedstrijd_op_maand():
     maand = input("Zoekterm (Maand (voluit geschreven)): ")
     toon_wedstrijden(service.zoek_wedstrijd_op_maand(maand))
 
+
+
+def toon_alle_resultaten():
+    toon_resultaten(service.lijst_resultaten())
+
+
+
 MENU = {
     "1": ("Alle atleten tonen", toon_alle_atleten),
     "2": ("Atleet zoeken", zoek_atleet),
     "3": ("Alle wedstrijden tonen", toon_alle_wedstrijden),
     "4": ("Wedstrijd zoeken op locatie", zoek_wedstrijd_op_locatie),
     "5": ("Wedstrijd zoeken op maand", zoek_wedstrijd_op_maand),
-
+    "6": ("Alle resultaten tonen", toon_alle_resultaten),
 }
 
 

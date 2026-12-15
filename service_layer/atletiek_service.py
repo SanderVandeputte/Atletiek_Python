@@ -15,12 +15,18 @@ def lijst_atleten():
 def zoek_atleten(zoekterm):
     return database.zoek_atleten(zoekterm)
 
+
+
 def lijst_wedstrijden():
     return database.alle_wedstrijden()
 
 def zoek_wedstrijd_op_locatie(locatie):
     return database.zoek_wedstrijd_op_locatie(locatie)
 
-
 def zoek_wedstrijd_op_maand(maand):
     return database.zoek_wedstrijd_op_maand(maand)
+
+
+
+def lijst_resultaten():
+    return database.alle_resultaten()

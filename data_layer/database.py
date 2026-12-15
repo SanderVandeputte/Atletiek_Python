@@ -10,6 +10,7 @@ import sqlite3
 
 from domain_layer.klasses import Atleet
 from domain_layer.klasses import Wedstrijd
+from domain_layer.klasses import ResultaatInfo
 
 
 def verbind():
@@ -127,3 +128,26 @@ def zoek_wedstrijd_op_maand(maand):
         wedstrijden.append(wedstrijd)
 
     return wedstrijden
+
+
+
+def alle_resultaten():
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT r.resultaat_id, a.voornaam, a.achternaam, w.naam, r.discipline, r.prestatie, r.eenheid "
+        "FROM resultaten r "
+        "INNER JOIN atleten a ON r.atleet_id = a.atleet_id "
+        "INNER JOIN wedstrijden w ON r.wedstrijd_id = w.wedstrijd_id "
+        "ORDER BY r.wedstrijd_id"
+    )
+
+    rijen = cursor.fetchall()
+    conn.close()
+    resultaten = []
+
+    for rij in rijen:
+        resultaat = ResultaatInfo(*rij)
+        resultaten.append(resultaat)
+
+    return resultaten
