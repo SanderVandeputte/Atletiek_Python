@@ -39,12 +39,19 @@ def toon_alle_wedstrijden():
 def zoek_wedstrijd_op_locatie():
     locatie = input("Zoekterm (locatie): ")
     toon_wedstrijden(service.zoek_wedstrijd_op_locatie(locatie))
+    
+    
+def zoek_wedstrijd_op_datum():
+    datum = input("Zoekterm (datum   (dd-mm-yyyy)   ): ")
+    toon_wedstrijden(service.zoek_wedstrijd_op_datum(datum))
 
 MENU = {
     "1": ("Alle atleten tonen", toon_alle_atleten),
     "2": ("Atleet zoeken", zoek_atleet),
     "3": ("Alle wedstrijden tonen", toon_alle_wedstrijden),
     "4": ("Wedstrijd zoeken op locatie", zoek_wedstrijd_op_locatie),
+    "5": ("Wedstrijd zoeken op datum", zoek_wedstrijd_op_datum),
+
 }
 
 
