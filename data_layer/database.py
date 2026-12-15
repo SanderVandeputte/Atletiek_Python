@@ -12,7 +12,7 @@ from domain_layer.klasses import Atleet
 
 
 def verbind():
-    pad = os.environ["DB_DATABASE"]   # komt uit je .env-bestand
+    pad = os.environ["DB_DATABASE"]   
     return sqlite3.connect(pad)
 
 
