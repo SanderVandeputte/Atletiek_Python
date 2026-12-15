@@ -17,3 +17,6 @@ def zoek_atleten(zoekterm):
 
 def lijst_wedstrijden():
     return database.alle_wedstrijden()
+
+def zoek_wedstrijd_op_locatie(locatie):
+    return database.zoek_wedstrijd_op_locatie(locatie)

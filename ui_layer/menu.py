@@ -30,15 +30,21 @@ def zoek_atleet():
     zoekterm = input("Zoekterm (naam of club): ")
     toon_atleten(service.zoek_atleten(zoekterm))
     
+    
+    
 def toon_alle_wedstrijden():
     toon_wedstrijden(service.lijst_wedstrijden())
     
-
+    
+def zoek_wedstrijd_op_locatie():
+    locatie = input("Zoekterm (locatie): ")
+    toon_wedstrijden(service.zoek_wedstrijd_op_locatie(locatie))
 
 MENU = {
     "1": ("Alle atleten tonen", toon_alle_atleten),
     "2": ("Atleet zoeken", zoek_atleet),
     "3": ("Alle wedstrijden tonen", toon_alle_wedstrijden),
+    "4": ("Wedstrijd zoeken op locatie", zoek_wedstrijd_op_locatie),
 }
 
 

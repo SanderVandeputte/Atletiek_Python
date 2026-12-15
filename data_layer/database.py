@@ -66,3 +66,22 @@ def alle_wedstrijden():
         wedstrijd = Wedstrijd(*rij)
         wedstrijden.append(wedstrijd)
     return wedstrijden
+
+
+
+def zoek_wedstrijd_op_locatie(locatie):
+    conn = verbind()
+    cursor = conn.cursor()
+    gegeven = f"%{locatie}%"
+    cursor.execute(
+        "SELECT wedstrijd_id, naam, locatie, datum "
+        "FROM wedstrijden WHERE locatie LIKE ?",
+        (gegeven,)
+    )
+    rijen = cursor.fetchall()
+    conn.close()
+    wedstrijden = []
+    for rij in rijen:
+        wedstrijd = Wedstrijd(*rij)
+        wedstrijden.append(wedstrijd)
+    return wedstrijden
