@@ -88,10 +88,31 @@ def zoek_wedstrijd_op_locatie(locatie):
 
 
 
-def zoek_wedstrijd_op_datum(datum):
+def zoek_wedstrijd_op_maand(maand):
+
+    maanden = {
+        "januari": "01",
+        "februari": "02",
+        "maart": "03",
+        "april": "04",
+        "mei": "05",
+        "juni": "06",
+        "juli": "07",
+        "augustus": "08",
+        "september": "09",
+        "oktober": "10",
+        "november": "11",
+        "december": "12"
+    }
+
+    maandnummer = maanden.get(maand.lower())
+
+    if maandnummer is None:
+        return []
+
     conn = verbind()
     cursor = conn.cursor()
-    gegeven = f"%{datum}%"
+    gegeven = f"%-{maandnummer}-%"
     cursor.execute(
         "SELECT wedstrijd_id, naam, locatie, datum "
         "FROM wedstrijden WHERE datum LIKE ?",
@@ -99,8 +120,10 @@ def zoek_wedstrijd_op_datum(datum):
     )
     rijen = cursor.fetchall()
     conn.close()
+
     wedstrijden = []
     for rij in rijen:
         wedstrijd = Wedstrijd(*rij)
         wedstrijden.append(wedstrijd)
+
     return wedstrijden

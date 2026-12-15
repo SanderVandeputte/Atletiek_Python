@@ -22,5 +22,5 @@ def zoek_wedstrijd_op_locatie(locatie):
     return database.zoek_wedstrijd_op_locatie(locatie)
 
 
-def zoek_wedstrijd_op_datum(datum):
-    return database.zoek_wedstrijd_op_datum(datum)
+def zoek_wedstrijd_op_maand(maand):
+    return database.zoek_wedstrijd_op_maand(maand)
