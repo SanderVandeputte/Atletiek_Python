@@ -23,7 +23,7 @@ def alle_atleten():
     cursor = conn.cursor()
     cursor.execute(
         "SELECT atleet_id, voornaam, achternaam, geboortedatum, club "
-        "FROM atleten ORDER BY achternaam, voornaam"
+        "FROM atleten ORDER BY atleet_id"
     )
     rijen = cursor.fetchall()
     conn.close()

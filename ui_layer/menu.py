@@ -25,7 +25,6 @@ def toon_wedstrijden(wedstrijden):
 def toon_resultaten(resultaten):
     if len(resultaten) == 0:
         print("Geen resultaten gevonden.")
-
     for resultaat in resultaten:
         print(f"[{resultaat.id}] {resultaat.voornaam} {resultaat.achternaam} - {resultaat.wedstrijdnaam} - {resultaat.discipline}: {resultaat.prestatie} {resultaat.eenheid}")
 
