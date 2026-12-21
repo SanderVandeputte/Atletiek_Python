@@ -7,6 +7,7 @@ Created on Tue Dec 15 10:19:45 2026
 
 from data_layer import database
 from domain_layer.klasses import Atleet
+from domain_layer.klasses import Wedstrijd
 
 def lijst_atleten():
     return database.alle_atleten()
@@ -32,15 +33,25 @@ def lijst_resultaten():
     return database.alle_resultaten()
 
 
+def wijzig_club(atleet_id, nieuwe_club):
+    return database.wijzig_club(atleet_id, nieuwe_club.strip())
+
+
+
 def nieuwe_atleet(voornaam, achternaam, geboortedatum, club):
-    """Gooit een ValueError als de gegevens niet kloppen."""
     voornaam = voornaam.strip()
     achternaam = achternaam.strip()
     if voornaam == "" or achternaam == "":
         raise ValueError("namen zijn verplicht.")
     atleet = Atleet(0, voornaam, achternaam, geboortedatum.strip(), club.strip())
     database.voeg_atleet_toe(atleet)
+    
+    
 
-
-def wijzig_club(atleet_id, nieuwe_club):
-    return database.wijzig_club(atleet_id, nieuwe_club.strip())
+def nieuwe_wedstrijd(naam, locatie, datum):
+    naam = naam.strip()
+    locatie = locatie.strip()
+    if naam == "" or locatie == "":
+        raise ValueError("naam en locatie zijn verplicht.")
+    wedstrijd = Wedstrijd(0, naam, locatie, datum.strip())
+    database.voeg_wedstrijd_toe(wedstrijd)

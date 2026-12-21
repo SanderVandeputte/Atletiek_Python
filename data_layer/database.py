@@ -153,18 +153,6 @@ def alle_resultaten():
     return resultaten
 
 
-def voeg_atleet_toe(atleet):
-    conn = verbind()
-    cursor = conn.cursor()
-    cursor.execute(
-        "INSERT INTO atleten (voornaam, achternaam, geboortedatum, club) "
-        "VALUES (?, ?, ?, ?)",
-        (atleet.voornaam, atleet.achternaam, atleet.geboortedatum, atleet.club),
-    )
-    conn.commit() 
-    conn.close()
-
-
 def wijzig_club(atleet_id, nieuwe_club):
     """Geeft True terug als de atleet gevonden en aangepast werd."""
     conn = verbind()
@@ -177,3 +165,28 @@ def wijzig_club(atleet_id, nieuwe_club):
     gevonden = cursor.rowcount > 0
     conn.close()
     return gevonden
+
+
+def voeg_atleet_toe(atleet):
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO atleten (voornaam, achternaam, geboortedatum, club) "
+        "VALUES (?, ?, ?, ?)",
+        (atleet.voornaam, atleet.achternaam, atleet.geboortedatum, atleet.club),
+    )
+    conn.commit() 
+    conn.close()
+
+
+
+def voeg_wedstrijd_toe(wedstrijd):
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO wedstrijden (naam, locatie, datum) "
+        "VALUES (?, ?, ?)",
+        (wedstrijd.naam, wedstrijd.locatie, wedstrijd.datum),
+    )
+    conn.commit() 
+    conn.close()

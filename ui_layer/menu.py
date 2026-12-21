@@ -66,6 +66,15 @@ def vraag_getal(vraag):
             print("Geef een geldig getal in.")
             
     
+     
+def wijzig_club():
+    atleet_id = vraag_getal("Id van de atleet: ")
+    nieuwe_club = input("Nieuwe club: ")
+    if service.wijzig_club(atleet_id, nieuwe_club):
+        print("Club aangepast.")
+    else:
+        print("Geen atleet gevonden met dat id.")
+          
 def voeg_atleet_toe():
     voornaam = input("Voornaam: ")
     achternaam = input("Achternaam: ")
@@ -76,15 +85,19 @@ def voeg_atleet_toe():
         print("Atleet toegevoegd.")
     except ValueError as fout:
         print(f"Fout: {fout}")
+
+
+def voeg_wedstrijd_toe():
+    naam = input("Naam: ")
+    locatie = input("Locatie: ")
+    datum = input("Datum (DD-MM-YYYY): ")
+    try:
+        service.nieuwe_wedstrijd(naam, locatie, datum)
+        print("Wedstrijd toegevoegd.")
+    except ValueError as fout:
+        print(f"Fout: {fout}")        
         
-        
-def wijzig_club():
-    atleet_id = vraag_getal("Id van de atleet: ")
-    nieuwe_club = input("Nieuwe club: ")
-    if service.wijzig_club(atleet_id, nieuwe_club):
-        print("Club aangepast.")
-    else:
-        print("Geen atleet gevonden met dat id.")
+
 
 
 MENU = {
@@ -95,7 +108,8 @@ MENU = {
     "5": ("Wedstrijd zoeken op maand", zoek_wedstrijd_op_maand),
     "6": ("Alle resultaten tonen", toon_alle_resultaten),
     "7": ("Atleet toevoegen", voeg_atleet_toe),
-    "8": ("Club van atleet wijzigen", wijzig_club)
+    "8": ("Club van atleet wijzigen", wijzig_club),
+    "9": ("Wedstrijd toevoegen", voeg_wedstrijd_toe),
 }
 
 
