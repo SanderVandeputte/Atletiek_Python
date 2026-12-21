@@ -190,3 +190,16 @@ def voeg_wedstrijd_toe(wedstrijd):
     )
     conn.commit() 
     conn.close()
+    
+    
+def voeg_resultaat_toe(resultaat):
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO resultaten (atleet_id, wedstrijd_id, discipline, prestatie, eenheid) "
+       "VALUES (?, ?, ?, ?, ?)",
+        (resultaat.atleet_id, resultaat.wedstrijd_id, resultaat.discipline, resultaat.prestatie, resultaat.eenheid),
+    )
+    conn.commit() 
+    conn.close()
+

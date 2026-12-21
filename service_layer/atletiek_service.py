@@ -8,6 +8,9 @@ Created on Tue Dec 15 10:19:45 2026
 from data_layer import database
 from domain_layer.klasses import Atleet
 from domain_layer.klasses import Wedstrijd
+from domain_layer.klasses import Resultaat
+
+
 
 def lijst_atleten():
     return database.alle_atleten()
@@ -55,3 +58,14 @@ def nieuwe_wedstrijd(naam, locatie, datum):
         raise ValueError("naam en locatie zijn verplicht.")
     wedstrijd = Wedstrijd(0, naam, locatie, datum.strip())
     database.voeg_wedstrijd_toe(wedstrijd)
+    
+    
+def nieuw_resultaat(atleet_id, wedstrijd_id, discipline, prestatie, eenheid):
+    discipline = discipline.strip()
+    eenheid = eenheid.strip()
+
+    if discipline == "" or eenheid == "":
+        raise ValueError("Discipline en eenheid zijn verplicht.")
+
+    resultaat = Resultaat(0, atleet_id, wedstrijd_id, discipline, prestatie, eenheid)
+    database.voeg_resultaat_toe(resultaat)

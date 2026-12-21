@@ -95,8 +95,31 @@ def voeg_wedstrijd_toe():
         service.nieuwe_wedstrijd(naam, locatie, datum)
         print("Wedstrijd toegevoegd.")
     except ValueError as fout:
-        print(f"Fout: {fout}")        
+        print(f"Fout: {fout}")    
         
+        
+def kommagetal (vraag):
+    while True:
+        try:
+            return float(input(vraag).replace(",", "."))
+        except ValueError:
+            print("Geef een geldig kommagetal in.")
+        
+        
+def voeg_resultaat_toe():
+    atleet_id = vraag_getal("ID van de atleet: ")
+    wedstrijd_id = vraag_getal("ID van de wedstrijd: ")
+    discipline = input("Discipline: ")
+    prestatie = kommagetal("Prestatie: ")
+    eenheid = input("Eenheid (meter, seconden, minuten) : ")
+
+    try:
+        service.nieuw_resultaat(
+            atleet_id, wedstrijd_id, discipline, prestatie, eenheid
+        )
+        print("Resultaat toegevoegd.")
+    except ValueError as fout:
+        print(f"Fout: {fout}")
 
 
 
@@ -110,6 +133,7 @@ MENU = {
     "7": ("Atleet toevoegen", voeg_atleet_toe),
     "8": ("Club van atleet wijzigen", wijzig_club),
     "9": ("Wedstrijd toevoegen", voeg_wedstrijd_toe),
+    "10": ("Resultaat toevoegen", voeg_resultaat_toe),
 }
 
 
