@@ -56,7 +56,35 @@ def zoek_wedstrijd_op_maand():
 
 def toon_alle_resultaten():
     toon_resultaten(service.lijst_resultaten())
-
+    
+    
+def vraag_getal(vraag):
+    while True:
+        try:
+            return int(input(vraag))
+        except ValueError:
+            print("Geef een geldig getal in.")
+            
+    
+def voeg_atleet_toe():
+    voornaam = input("Voornaam: ")
+    achternaam = input("Achternaam: ")
+    geboortedatum = input("Geboortedatum (DD-MM-YYYY): ")
+    club = input("Club: ")
+    try:
+        service.nieuwe_atleet(voornaam, achternaam, geboortedatum, club)
+        print("Atleet toegevoegd.")
+    except ValueError as fout:
+        print(f"Fout: {fout}")
+        
+        
+def wijzig_club():
+    atleet_id = vraag_getal("Id van de atleet: ")
+    nieuwe_club = input("Nieuwe club: ")
+    if service.wijzig_club(atleet_id, nieuwe_club):
+        print("Club aangepast.")
+    else:
+        print("Geen atleet gevonden met dat id.")
 
 
 MENU = {
@@ -66,6 +94,8 @@ MENU = {
     "4": ("Wedstrijd zoeken op locatie", zoek_wedstrijd_op_locatie),
     "5": ("Wedstrijd zoeken op maand", zoek_wedstrijd_op_maand),
     "6": ("Alle resultaten tonen", toon_alle_resultaten),
+    "7": ("Atleet toevoegen", voeg_atleet_toe),
+    "8": ("Club van atleet wijzigen", wijzig_club)
 }
 
 
