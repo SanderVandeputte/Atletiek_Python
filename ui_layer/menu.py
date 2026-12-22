@@ -109,9 +109,12 @@ def kommagetal (vraag):
 def voeg_resultaat_toe():
     atleet_id = vraag_getal("ID van de atleet: ")
     wedstrijd_id = vraag_getal("ID van de wedstrijd: ")
-    discipline = input("Discipline: ")
+    gekozen = kies_discipline()
+    if gekozen is None:
+        return
+    discipline, eenheid = gekozen
     prestatie = kommagetal("Prestatie: ")
-    eenheid = input("Eenheid (meter, seconden, minuten) : ")
+
 
     try:
         service.nieuw_resultaat(
@@ -120,7 +123,46 @@ def voeg_resultaat_toe():
         print("Resultaat toegevoegd.")
     except ValueError as fout:
         print(f"Fout: {fout}")
+        
+        
+        
+def toon_persoonlijke_records():
+    toon_atleten(service.lijst_atleten())
+    atleet_id = vraag_getal("Id van de atleet: ")
+    records = service.persoonlijke_records(atleet_id)
+    if len(records) == 0:
+        print("Geen resultaten gevonden voor deze atleet.")
+    for discipline, beste, eenheid in records:
+        print(f"  {discipline}: {beste} {eenheid}")
 
+
+def kies_discipline():
+    disciplines = service.lijst_disciplines()
+    for nummer, (naam, eenheid) in enumerate(disciplines, start=1):
+        print(f"  {nummer}. {naam} ({eenheid})")
+    print("  0. Nieuwe discipline")
+    keuze = vraag_getal("Kies een discipline: ")
+
+    if 1 <= keuze <= len(disciplines):
+        return disciplines[keuze - 1]
+
+    if keuze == 0:
+        naam = service.normaliseer_discipline(input("Naam van de nieuwe discipline: "))
+        if naam == "":
+            print("Naam is verplicht.")
+            return None
+        for bestaande_naam, bestaande_eenheid in disciplines:
+            if bestaande_naam.lower() == naam.lower():
+                print(f"{bestaande_naam} bestaat al, die wordt gebruikt.")
+                return bestaande_naam, bestaande_eenheid
+        eenheid = input("Eenheid (s = tijd, m = afstand/hoogte): ").strip().lower()
+        if eenheid not in ("s", "m"):
+            print("Eenheid moet 's' of 'm' zijn.")
+            return None
+        return naam, eenheid
+
+    print("Ongeldige keuze.")
+    return None
 
 
 MENU = {
@@ -134,6 +176,7 @@ MENU = {
     "8": ("Club van atleet wijzigen", wijzig_club),
     "9": ("Wedstrijd toevoegen", voeg_wedstrijd_toe),
     "10": ("Resultaat toevoegen", voeg_resultaat_toe),
+    "11": ("Persoonlijke records van een atleet", toon_persoonlijke_records)
 }
 
 

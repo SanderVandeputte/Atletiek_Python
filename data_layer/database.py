@@ -131,6 +131,15 @@ def zoek_wedstrijd_op_maand(maand):
 
 
 
+def alle_disciplines():
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute("SELECT DISTINCT discipline, eenheid FROM resultaten ORDER BY discipline")
+    rijen = cursor.fetchall()
+    conn.close()
+    return rijen
+
+
 def alle_resultaten():
     conn = verbind()
     cursor = conn.cursor()
@@ -203,3 +212,19 @@ def voeg_resultaat_toe(resultaat):
     conn.commit() 
     conn.close()
 
+
+
+def persoonlijke_records(atleet_id):
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT discipline, "
+        "       CASE WHEN eenheid = 's' THEN MIN(prestatie) ELSE MAX(prestatie) END, "
+        "       eenheid "
+        "FROM resultaten WHERE atleet_id = ? "
+        "GROUP BY discipline, eenheid ORDER BY discipline",
+        (atleet_id,),
+    )
+    rijen = cursor.fetchall()
+    conn.close()
+    return rijen

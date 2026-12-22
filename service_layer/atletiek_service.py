@@ -69,3 +69,15 @@ def nieuw_resultaat(atleet_id, wedstrijd_id, discipline, prestatie, eenheid):
 
     resultaat = Resultaat(0, atleet_id, wedstrijd_id, discipline, prestatie, eenheid)
     database.voeg_resultaat_toe(resultaat)
+    
+    
+def lijst_disciplines():
+    return database.alle_disciplines()
+
+
+def normaliseer_discipline(naam):
+    return naam.strip().capitalize()
+    
+    
+def persoonlijke_records(atleet_id):
+    return database.persoonlijke_records(atleet_id)
