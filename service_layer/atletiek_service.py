@@ -4,7 +4,7 @@ Created on Tue Dec 15 10:19:45 2026
 
 @author: sande
 """
-
+import os
 from data_layer import database
 from domain_layer.klasses import Atleet
 from domain_layer.klasses import Wedstrijd
@@ -91,3 +91,10 @@ def ranglijst(discipline):
     is_tijd = rijen[0][3] == "s"
     rijen.sort(key=lambda rij: rij[2], reverse=not is_tijd)
     return rijen
+
+
+
+def controleer_admin_wachtwoord(wachtwoord):
+    """True als het wachtwoord klopt met ADMIN_WACHTWOORD uit het .env-bestand."""
+    verwacht = os.environ.get("ADMIN_WACHTWOORD")
+    return verwacht is not None and verwacht != "" and wachtwoord == verwacht

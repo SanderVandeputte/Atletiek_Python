@@ -4,7 +4,7 @@ Created on Tue Dec 15 10:20:35 2026
 
 @author: sande
 """
-
+import os
 from service_layer import atletiek_service as service
 
 
@@ -68,6 +68,7 @@ def vraag_getal(vraag):
     
      
 def wijzig_club():
+    toon_atleten(service.lijst_atleten())
     atleet_id = vraag_getal("Id van de atleet: ")
     nieuwe_club = input("Nieuwe club: ")
     if service.wijzig_club(atleet_id, nieuwe_club):
@@ -107,6 +108,7 @@ def kommagetal (vraag):
         
         
 def voeg_resultaat_toe():
+    toon_atleten(service.lijst_atleten())
     atleet_id = vraag_getal("ID van de atleet: ")
     wedstrijd_id = vraag_getal("ID van de wedstrijd: ")
     gekozen = kies_discipline()
@@ -183,33 +185,110 @@ def toon_ranglijst():
 
 
 
-MENU = {
-    "1": ("Alle atleten tonen", toon_alle_atleten),
-    "2": ("Atleet zoeken", zoek_atleet),
-    "3": ("Alle wedstrijden tonen", toon_alle_wedstrijden),
-    "4": ("Wedstrijd zoeken op locatie", zoek_wedstrijd_op_locatie),
-    "5": ("Wedstrijd zoeken op maand", zoek_wedstrijd_op_maand),
-    "6": ("Alle resultaten tonen", toon_alle_resultaten),
-    "7": ("Atleet toevoegen", voeg_atleet_toe),
-    "8": ("Club van atleet wijzigen", wijzig_club),
-    "9": ("Wedstrijd toevoegen", voeg_wedstrijd_toe),
-    "10": ("Resultaat toevoegen", voeg_resultaat_toe),
-    "11": ("Persoonlijke records van een atleet", toon_persoonlijke_records),
-    "12": ("Ranglijst per discipline", toon_ranglijst),
-}
+def atleten_menu():
+    while True:
+        print("\n=== Atleten ===")
+        print("1. Alle atleten tonen")
+        print("2. Atleet zoeken")
+        print("3. Persoonlijke records van een atleet")
+        print("0. Terug")
+        keuze = input("Keuze: ").strip()
+        if keuze == "1":
+            toon_alle_atleten()
+        elif keuze == "2":
+            zoek_atleet()
+        elif keuze == "3":
+            toon_persoonlijke_records()
+        elif keuze == "0":
+            break
+        else:
+            print("Ongeldige keuze.")
+
+
+def wedstrijden_menu():
+    while True:
+        print("\n=== Wedstrijden ===")
+        print("1. Alle wedstrijden tonen")
+        print("2. Wedstrijd zoeken op locatie")
+        print("3. Wedstrijd zoeken op maand")
+        print("0. Terug")
+        keuze = input("Keuze: ").strip()
+        if keuze == "1":
+            toon_alle_wedstrijden()
+        elif keuze == "2":
+            zoek_wedstrijd_op_locatie()
+        elif keuze == "3":
+            zoek_wedstrijd_op_maand()
+        elif keuze == "0":
+            break
+        else:
+            print("Ongeldige keuze.")
+
+
+def resultaten_menu():
+    while True:
+        print("\n=== Resultaten ===")
+        print("1. Alle resultaten tonen")
+        print("2. Ranglijst per discipline")
+        print("0. Terug")
+        keuze = input("Keuze: ").strip()
+        if keuze == "1":
+            toon_alle_resultaten()
+        elif keuze == "2":
+            toon_ranglijst()
+        elif keuze == "0":
+            break
+        else:
+            print("Ongeldige keuze.")
+
+
+def admin_menu():
+    wachtwoord = input("Admin-wachtwoord: ")
+    if wachtwoord != os.environ.get("ADMIN_WACHTWOORD"):
+        print("Verkeerd wachtwoord.")
+        return
+
+    while True:
+        print("\n=== Admin ===")
+        print("1. Atleet toevoegen")
+        print("2. Club van atleet wijzigen")
+        print("3. Wedstrijd toevoegen")
+        print("4. Resultaat toevoegen")
+        print("0. Terug")
+        keuze = input("Keuze: ").strip()
+        if keuze == "1":
+            voeg_atleet_toe()
+        elif keuze == "2":
+            wijzig_club()
+        elif keuze == "3":
+            voeg_wedstrijd_toe()
+        elif keuze == "4":
+            voeg_resultaat_toe()
+        elif keuze == "0":
+            break
+        else:
+            print("Ongeldige keuze.")
 
 
 def start_menu():
     while True:
         print("\n=== Atletiek-tool ===")
-        for nummer, (tekst, _) in MENU.items():
-            print(f"{nummer}. {tekst}")
+        print("1. Atleten")
+        print("2. Wedstrijden")
+        print("3. Resultaten")
+        print("4. Admin")
         print("0. Afsluiten")
         keuze = input("Keuze: ").strip()
-        if keuze == "0":
+        if keuze == "1":
+            atleten_menu()
+        elif keuze == "2":
+            wedstrijden_menu()
+        elif keuze == "3":
+            resultaten_menu()
+        elif keuze == "4":
+            admin_menu()
+        elif keuze == "0":
             print("Tot ziens!")
             break
-        elif keuze in MENU:
-            MENU[keuze][1]()
         else:
             print("Ongeldige keuze.")
