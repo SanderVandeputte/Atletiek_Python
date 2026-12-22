@@ -81,3 +81,13 @@ def normaliseer_discipline(naam):
     
 def persoonlijke_records(atleet_id):
     return database.persoonlijke_records(atleet_id)
+
+
+def ranglijst(discipline):
+    """Atleten van best naar slechtst: bij tijd (s) wint de laagste, bij afstand (m) de grootste."""
+    rijen = database.beste_per_atleet(discipline)
+    if len(rijen) == 0:
+        return []
+    is_tijd = rijen[0][3] == "s"
+    rijen.sort(key=lambda rij: rij[2], reverse=not is_tijd)
+    return rijen

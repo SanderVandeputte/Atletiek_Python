@@ -165,6 +165,24 @@ def kies_discipline():
     return None
 
 
+def toon_ranglijst():
+    disciplines = service.lijst_disciplines()
+    if len(disciplines) == 0:
+        print("Er zijn nog geen resultaten.")
+        return
+    for nummer, (naam, eenheid) in enumerate(disciplines, start=1):
+        print(f"  {nummer}. {naam} ({eenheid})")
+    keuze = vraag_getal("Kies een discipline (nummer): ")
+    if keuze < 1 or keuze > len(disciplines):
+        print("Ongeldige keuze.")
+        return
+    discipline = disciplines[keuze - 1][0]
+    print(f"\nRanglijst {discipline}:")
+    for plaats, (naam, club, beste, eenheid) in enumerate(service.ranglijst(discipline), start=1):
+        print(f"  {plaats}. {naam} ({club}) - {beste} {eenheid}")
+
+
+
 MENU = {
     "1": ("Alle atleten tonen", toon_alle_atleten),
     "2": ("Atleet zoeken", zoek_atleet),
@@ -176,7 +194,8 @@ MENU = {
     "8": ("Club van atleet wijzigen", wijzig_club),
     "9": ("Wedstrijd toevoegen", voeg_wedstrijd_toe),
     "10": ("Resultaat toevoegen", voeg_resultaat_toe),
-    "11": ("Persoonlijke records van een atleet", toon_persoonlijke_records)
+    "11": ("Persoonlijke records van een atleet", toon_persoonlijke_records),
+    "12": ("Ranglijst per discipline", toon_ranglijst),
 }
 
 

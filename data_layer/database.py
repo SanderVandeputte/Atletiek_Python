@@ -228,3 +228,20 @@ def persoonlijke_records(atleet_id):
     rijen = cursor.fetchall()
     conn.close()
     return rijen
+
+
+def beste_per_atleet(discipline):
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT a.voornaam || ' ' || a.achternaam, a.club, "
+        "       CASE WHEN r.eenheid = 's' THEN MIN(r.prestatie) ELSE MAX(r.prestatie) END, "
+        "       r.eenheid "
+        "FROM resultaten r JOIN atleten a ON a.atleet_id = r.atleet_id "
+        "WHERE r.discipline = ? "
+        "GROUP BY a.atleet_id, r.eenheid",
+        (discipline,),
+    )
+    rijen = cursor.fetchall()
+    conn.close()
+    return rijen
