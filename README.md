@@ -1,15 +1,30 @@
 # Atletiekapplicatie
 
-Command-lineapplicatie om atleten, wedstrijden en resultaten in de atletiek bij te houden in een SQLite-database.
+Een command line applicatie om atleten, wedstrijden en resultaten uit de atletiek op te zoeken en aan te passen. De gegevens worden opgeslagen in een SQLite-database.
 
 ## Functionaliteiten
 
+**Atleten**
+- Alle atleten tonen
+- Atleet zoeken op naam of club
+- Persoonlijke records van gekozen atleet
 
-- Atleten tonen en zoeken
-- Atleten toevoegen en hun club wijzigen
-- Resultaten toevoegen aan een wedstrijd
-- Persoonlijke records per discipline tonen
-- Rapport van alle resultaten exporteren naar CSV
+**Wedstrijden**
+- Alle wedstrijden tonen
+- Wedstrijden zoeken op locatie
+- Wedstrijden zoeken op maand
+
+**Resultaten**
+- Alle resultaten tonen
+- Ranglijst per discipline
+- Rapport exporteren naar CSV
+
+**Admin (wachtwoord vereist)**
+- Atleet toevoegen
+- Club van atleet wijzigen
+- Wedstrijd toevoegen
+- resultaat toevoegen
+
 
 ## Databasestructuur
 
@@ -31,8 +46,8 @@ Command-lineapplicatie om atleten, wedstrijden en resultaten in de atletiek bij 
 |----------------|---------|
 | `wedstrijd_id` | INTEGER |
 | `naam`         | TEXT    |
-| `datum`        | TEXT    |
 | `locatie`      | TEXT    |
+| `datum`        | TEXT    |
 
 
 ### Tabel: `resultaten`
@@ -47,25 +62,46 @@ Command-lineapplicatie om atleten, wedstrijden en resultaten in de atletiek bij 
 | `eenheid`      | TEXT    |
 
 
-
-
-
-
 ## Installatieinstructies
-
-
-
-
-
+```bash
+git clone https://github.com/SanderVandeputte/Atletiek_Python.git
+cd <"locatie van de opdracht">
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+```
 
 
 ## Voorbeelden instellingsbestanden
 
+Maak een .env bestand aan en vul volgende waarden in:
 
+```
+DB_DATABASE=database_SV.db
+RAPPORT_MAP=rapporten
+ADMIN_WACHTWOORD=eenwachtwoord
+```
 
+- DB_DATABASE: pad naar de SQLite-database. Plaats de meegeleverde database in de projectmap
+- RAPPORT_MAP: de map waarin het CSV-bestand wordt opgeslagen.
+- ADMIN_WACHTWOORD: het wachtwoord voor het admin-panel. Kies hier zelf een wachtwoord.
 
+## Uitvoeren
 
+start de applicatie altijd vanuit de projectmap:
 
+```bash
+python main.py
+```
 
-## datastructuur
+## Database
+Plaats het bestand `database_SV.db` in de projectmap, naast main.py
+Als de database ergens anders staat, dan pas je in het .env bestand het onderdeel DB_DATABASE aan naar de gekozen locatie
+
+## Projectstructuur
+- `main.py`: startpunt, leest .env in.
+- `domain_layer/klasses.py`: de klassen Atleet, Wedstrijd en Resultaat
+- `data_layer/database.py`: alle SQL en verbinding met de database
+- `service_layer/atletiek_service.py`: controle van gegevens en CSV-rapport
+- `ui_layer/menu.py`: de menu's in de terminal
 
