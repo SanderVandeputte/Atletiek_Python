@@ -178,10 +178,12 @@ def toon_ranglijst():
     if keuze < 1 or keuze > len(disciplines):
         print("Ongeldige keuze.")
         return
-    discipline = disciplines[keuze - 1][0]
+    discipline, eenheid = disciplines[keuze - 1]
     print(f"\nRanglijst {discipline}:")
-    for plaats, (naam, club, beste, eenheid) in enumerate(service.ranglijst(discipline), start=1):
-        print(f"  {plaats}. {naam} ({club}) - {beste} {eenheid}")
+    plaats = 1
+    for naam, club, score in service.ranglijst(discipline, eenheid):
+        print(f"  {plaats}. {naam} ({club}) - {score} {eenheid}")
+        plaats = plaats + 1
 
 
 
@@ -230,12 +232,15 @@ def resultaten_menu():
         print("\n=== Resultaten ===")
         print("1. Alle resultaten tonen")
         print("2. Ranglijst per discipline")
+        print("3. Rapport exporteren (CSV)")
         print("0. Terug")
         keuze = input("Keuze: ").strip()
         if keuze == "1":
             toon_alle_resultaten()
         elif keuze == "2":
             toon_ranglijst()
+        elif keuze == "3":
+            exporteer_rapport()
         elif keuze == "0":
             break
         else:
@@ -292,3 +297,12 @@ def start_menu():
             break
         else:
             print("Ongeldige keuze.")
+            
+            
+            
+            
+def exporteer_rapport():
+    pad = service.maak_csv_rapport()
+    print(f"Rapport opgeslagen in {pad}")
+    
+    

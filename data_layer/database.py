@@ -218,9 +218,7 @@ def persoonlijke_records(atleet_id):
     conn = verbind()
     cursor = conn.cursor()
     cursor.execute(
-        "SELECT discipline, "
-        "       CASE WHEN eenheid = 's' THEN MIN(prestatie) ELSE MAX(prestatie) END, "
-        "       eenheid "
+        "SELECT discipline, MIN(prestatie), MAX(prestatie), eenheid "
         "FROM resultaten WHERE atleet_id = ? "
         "GROUP BY discipline, eenheid ORDER BY discipline",
         (atleet_id,),
@@ -230,17 +228,36 @@ def persoonlijke_records(atleet_id):
     return rijen
 
 
-def beste_per_atleet(discipline):
+def ranglijst(discipline, eenheid):
+    if eenheid == "s":
+        beste, volgorde = "MIN", "ASC"
+    else:
+        beste, volgorde = "MAX", "DESC"
     conn = verbind()
     cursor = conn.cursor()
     cursor.execute(
-        "SELECT a.voornaam || ' ' || a.achternaam, a.club, "
-        "       CASE WHEN r.eenheid = 's' THEN MIN(r.prestatie) ELSE MAX(r.prestatie) END, "
-        "       r.eenheid "
+        f"SELECT a.voornaam || ' ' || a.achternaam, a.club, {beste}(r.prestatie) AS score "
         "FROM resultaten r JOIN atleten a ON a.atleet_id = r.atleet_id "
         "WHERE r.discipline = ? "
-        "GROUP BY a.atleet_id, r.eenheid",
+        f"GROUP BY a.atleet_id ORDER BY score {volgorde}",
         (discipline,),
+    )
+    rijen = cursor.fetchall()
+    conn.close()
+    return rijen
+
+
+
+def rapport_gegevens():
+    conn = verbind()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT a.voornaam, a.achternaam, a.club, w.naam, w.datum, w.locatie, "
+        "       r.discipline, r.prestatie, r.eenheid "
+        "FROM resultaten r "
+        "JOIN atleten a ON a.atleet_id = r.atleet_id "
+        "JOIN wedstrijden w ON w.wedstrijd_id = r.wedstrijd_id "
+        "ORDER BY r.discipline, a.achternaam"
     )
     rijen = cursor.fetchall()
     conn.close()

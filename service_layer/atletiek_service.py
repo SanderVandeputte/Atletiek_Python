@@ -5,6 +5,7 @@ Created on Tue Dec 15 10:19:45 2026
 @author: sande
 """
 import os
+import csv
 from data_layer import database
 from domain_layer.klasses import Atleet
 from domain_layer.klasses import Wedstrijd
@@ -80,21 +81,29 @@ def normaliseer_discipline(naam):
     
     
 def persoonlijke_records(atleet_id):
-    return database.persoonlijke_records(atleet_id)
+    records = []
+    for discipline, laagste, hoogste, eenheid in database.persoonlijke_records(atleet_id):
+        if eenheid == "s":
+            beste = laagste
+        else:
+            beste = hoogste
+        records.append((discipline, beste, eenheid))
+    return records
 
 
-def ranglijst(discipline):
-    """Atleten van best naar slechtst: bij tijd (s) wint de laagste, bij afstand (m) de grootste."""
-    rijen = database.beste_per_atleet(discipline)
-    if len(rijen) == 0:
-        return []
-    is_tijd = rijen[0][3] == "s"
-    rijen.sort(key=lambda rij: rij[2], reverse=not is_tijd)
-    return rijen
+def ranglijst(discipline, eenheid):
+    return database.ranglijst(discipline, eenheid)
 
 
+def maak_csv_rapport():
+    rijen = database.rapport_gegevens()
+    map_naam = os.environ.get("RAPPORT_MAP", "rapporten")
+    os.makedirs(map_naam, exist_ok=True)
+    pad = os.path.join(map_naam, "resultaten.csv")   # wordt telkens overschreven
 
-def controleer_admin_wachtwoord(wachtwoord):
-    """True als het wachtwoord klopt met ADMIN_WACHTWOORD uit het .env-bestand."""
-    verwacht = os.environ.get("ADMIN_WACHTWOORD")
-    return verwacht is not None and verwacht != "" and wachtwoord == verwacht
+    with open(pad, "w", newline="", encoding="utf-8-sig") as bestand:
+        schrijver = csv.writer(bestand, delimiter=";")
+        schrijver.writerow(["Voornaam", "Achternaam", "Club", "Wedstrijd", "Datum",
+                            "Locatie", "Discipline", "Prestatie", "Eenheid"])
+        schrijver.writerows(rijen)
+    return pad
