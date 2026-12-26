@@ -65,7 +65,7 @@ Een command line applicatie om atleten, wedstrijden en resultaten uit de atletie
 ## Installatieinstructies
 ```bash
 git clone https://github.com/SanderVandeputte/Atletiek_Python.git
-cd <"locatie van de opdracht">
+cd Atletiek_Python
 python -m venv .venv
 .venv\Scripts\activate.bat
 pip install -r requirements.txt
