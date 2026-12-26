@@ -10,7 +10,7 @@ from data_layer import database
 from domain_layer.klasses import Atleet
 from domain_layer.klasses import Wedstrijd
 from domain_layer.klasses import Resultaat
-
+from datetime import datetime
 
 
 def lijst_atleten():
@@ -41,12 +41,20 @@ def wijzig_club(atleet_id, nieuwe_club):
     return database.wijzig_club(atleet_id, nieuwe_club.strip())
 
 
+def controleer_datum(datum):
+    try:
+        geldig = datetime.strptime(datum.strip(), "%d-%m-%Y")
+    except ValueError:
+        raise ValueError("Datum moet DD-MM-JJJJ zijn")
+    return geldig.strftime("%d-%m-%Y")
+
 
 def nieuwe_atleet(voornaam, achternaam, geboortedatum, club):
     voornaam = voornaam.strip()
     achternaam = achternaam.strip()
     if voornaam == "" or achternaam == "":
         raise ValueError("namen zijn verplicht.")
+    geboortedatum = controleer_datum(geboortedatum)
     atleet = Atleet(0, voornaam, achternaam, geboortedatum.strip(), club.strip())
     database.voeg_atleet_toe(atleet)
     
@@ -57,6 +65,7 @@ def nieuwe_wedstrijd(naam, locatie, datum):
     locatie = locatie.strip()
     if naam == "" or locatie == "":
         raise ValueError("naam en locatie zijn verplicht.")
+    datum = controleer_datum(datum)
     wedstrijd = Wedstrijd(0, naam, locatie, datum.strip())
     database.voeg_wedstrijd_toe(wedstrijd)
     
@@ -65,12 +74,29 @@ def nieuw_resultaat(atleet_id, wedstrijd_id, discipline, prestatie, eenheid):
     discipline = discipline.strip()
     eenheid = eenheid.strip()
 
-    if discipline == "" or eenheid == "":
-        raise ValueError("Discipline en eenheid zijn verplicht.")
+    if discipline == "":
+        raise ValueError("Discipline is verplicht.")
+    if eenheid not in ("s", "m"):
+        raise ValueError("Eenheid moet 's' of 'm' zijn.")
+    if prestatie <= 0:
+        raise ValueError("Prestatie moet groter zijn dan 0.")
+        
+        
+    atleet_ids = []
+    for atleet in database.alle_atleten():
+        atleet_ids.append(atleet.id)
+    if atleet_id not in atleet_ids:
+        raise ValueError("Die atleet bestaat niet.")
 
+    wedstrijd_ids = []
+    for wedstrijd in database.alle_wedstrijden():
+        wedstrijd_ids.append(wedstrijd.id)
+    if wedstrijd_id not in wedstrijd_ids:
+        raise ValueError("Die wedstrijd bestaat niet.")
+    
     resultaat = Resultaat(0, atleet_id, wedstrijd_id, discipline, prestatie, eenheid)
     database.voeg_resultaat_toe(resultaat)
-    
+
     
 def lijst_disciplines():
     return database.alle_disciplines()
