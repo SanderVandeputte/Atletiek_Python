@@ -10,10 +10,6 @@ __pycache__/
 #IDE
 .vscode/
 
-# Sensitive data
-settings.py
-
-
 # SQLite database
 *.db
 
@@ -23,3 +19,6 @@ settings.py
 
 # Spyder
 .spyproject/
+
+# rapporten
+rapporten/
