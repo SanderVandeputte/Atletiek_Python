@@ -23,7 +23,7 @@ Een command line applicatie om atleten, wedstrijden en resultaten uit de atletie
 - Atleet toevoegen
 - Club van atleet wijzigen
 - Wedstrijd toevoegen
-- resultaat toevoegen
+- Resultaat toevoegen
 
 
 ## Databasestructuur
@@ -66,7 +66,7 @@ De eenheid bij een resultaat is `s` (seconden, bij loopnummers) of `m` (meter, b
 
 
 ## Installatieinstructies
-```bash
+```
 git clone https://github.com/SanderVandeputte/Atletiek_Python.git
 cd Atletiek_Python
 python -m venv .venv
@@ -88,13 +88,13 @@ Open `.env` om de waarden aan te passen als dat nodig is:
 
 - DB_DATABASE: pad naar de SQLite-database. Plaats de meegeleverde database in de projectmap
 - RAPPORT_MAP: de map waarin het CSV-bestand wordt opgeslagen.
-- ADMIN_WACHTWOORD: het wachtwoord voor het admin-panel. Kies hier zelf een wachtwoord.
+- ADMIN_WACHTWOORD: het wachtwoord voor het admin-panel. In het voorbeeld is dit `zelf_gekozen_wachtwoord`
 
 ## Uitvoeren
 
-start de applicatie altijd vanuit de projectmap:
+Start de applicatie altijd vanuit de projectmap:
 
-```bash
+```
 python main.py
 ```
 
