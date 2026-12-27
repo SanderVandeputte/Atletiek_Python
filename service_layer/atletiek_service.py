@@ -45,7 +45,7 @@ def controleer_datum(datum):
     try:
         geldig = datetime.strptime(datum.strip(), "%d-%m-%Y")
     except ValueError:
-        raise ValueError("Datum moet DD-MM-JJJJ zijn")
+        raise ValueError("Datum moet DD-MM-YYYY zijn")
     return geldig.strftime("%d-%m-%Y")
 
 
