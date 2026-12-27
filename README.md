@@ -90,6 +90,12 @@ Open `.env` om de waarden aan te passen als dat nodig is:
 - RAPPORT_MAP: de map waarin het CSV-bestand wordt opgeslagen.
 - ADMIN_WACHTWOORD: het wachtwoord voor het admin-panel. In het voorbeeld is dit `zelf_gekozen_wachtwoord`
 
+
+## Database
+Plaats het bestand `database_SV.db` in de projectmap, naast main.py
+Als de database ergens anders staat, dan pas je in het .env bestand het onderdeel DB_DATABASE aan naar de gekozen locatie
+
+
 ## Uitvoeren
 
 Start de applicatie altijd vanuit de projectmap:
@@ -98,9 +104,6 @@ Start de applicatie altijd vanuit de projectmap:
 python main.py
 ```
 
-## Database
-Plaats het bestand `database_SV.db` in de projectmap, naast main.py
-Als de database ergens anders staat, dan pas je in het .env bestand het onderdeel DB_DATABASE aan naar de gekozen locatie
 
 ## Projectstructuur
 - `main.py`: startpunt, leest .env in.
