@@ -74,13 +74,14 @@ pip install -r requirements.txt
 
 ## Voorbeelden instellingsbestanden
 
-Maak een .env bestand aan en vul volgende waarden in:
+De instellingen staan in een bestand `.env`. Dit bestand zit niet in Git, maar er is een voorbeeld: `.env.voorbeeld`.
+Maak een kopie met de naam `.env`:
 
 ```
-DB_DATABASE=database_SV.db
-RAPPORT_MAP=rapporten
-ADMIN_WACHTWOORD=eenwachtwoord
+copy .env.voorbeeld .env
 ```
+
+Open `.env` om de waarden aan te passen als dat nodig is:
 
 - DB_DATABASE: pad naar de SQLite-database. Plaats de meegeleverde database in de projectmap
 - RAPPORT_MAP: de map waarin het CSV-bestand wordt opgeslagen.
