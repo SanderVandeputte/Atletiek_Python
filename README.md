@@ -28,6 +28,9 @@ Een command line applicatie om atleten, wedstrijden en resultaten uit de atletie
 
 ## Databasestructuur
 
+De database heeft drie tabellen. Datums worden geschreven als `DD-MM-YYYY`, bijvoorbeeld `27-12-2026`.
+De eenheid bij een resultaat is `s` (seconden, bij loopnummers) of `m` (meter, bij spring- en werpnummers).
+
 ### Tabel: `atleten`
 
 | Kolom         | Type    |
