@@ -19,14 +19,15 @@ def toon_wedstrijden(wedstrijden):
     if len(wedstrijden) == 0:
         print("geen wedstrijden gevonden.")
     for wedstrijd in wedstrijden:
-        print (f" [{wedstrijd.id}] {wedstrijd.naam} {wedstrijd.locatie} {wedstrijd.datum}")
+        print(f" [{wedstrijd.id}] {wedstrijd.naam} {wedstrijd.locatie} {wedstrijd.datum}")
 
 
 def toon_resultaten(resultaten):
     if len(resultaten) == 0:
         print("Geen resultaten gevonden.")
     for resultaat in resultaten:
-        print(f"[{resultaat.id}] {resultaat.voornaam} {resultaat.achternaam} - {resultaat.wedstrijdnaam} - {resultaat.discipline}: {resultaat.prestatie} {resultaat.eenheid}")
+        print(f"[{resultaat.id}] {resultaat.voornaam} {resultaat.achternaam} - {resultaat.wedstrijdnaam} - "
+              "{resultaat.discipline}: {resultaat.prestatie} {resultaat.eenheid}")
 
 
 def toon_alle_atleten():

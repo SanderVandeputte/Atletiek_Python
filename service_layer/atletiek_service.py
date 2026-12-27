@@ -55,7 +55,7 @@ def nieuwe_atleet(voornaam, achternaam, geboortedatum, club):
     if voornaam == "" or achternaam == "":
         raise ValueError("namen zijn verplicht.")
     geboortedatum = controleer_datum(geboortedatum)
-    atleet = Atleet(0, voornaam, achternaam, geboortedatum.strip(), club.strip())
+    atleet = Atleet(0, voornaam, achternaam, geboortedatum, club.strip())
     database.voeg_atleet_toe(atleet)
     
     
@@ -66,7 +66,7 @@ def nieuwe_wedstrijd(naam, locatie, datum):
     if naam == "" or locatie == "":
         raise ValueError("naam en locatie zijn verplicht.")
     datum = controleer_datum(datum)
-    wedstrijd = Wedstrijd(0, naam, locatie, datum.strip())
+    wedstrijd = Wedstrijd(0, naam, locatie, datum)
     database.voeg_wedstrijd_toe(wedstrijd)
     
     
@@ -121,11 +121,12 @@ def ranglijst(discipline, eenheid):
     return database.ranglijst(discipline, eenheid)
 
 
+
 def maak_csv_rapport():
     rijen = database.rapport_gegevens()
     map_naam = os.environ.get("RAPPORT_MAP", "rapporten")
     os.makedirs(map_naam, exist_ok=True)
-    pad = os.path.join(map_naam, "resultaten.csv")   # wordt telkens overschreven
+    pad = os.path.join(map_naam, "resultaten.csv")
 
     with open(pad, "w", newline="", encoding="utf-8-sig") as bestand:
         schrijver = csv.writer(bestand, delimiter=";")
