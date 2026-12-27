@@ -2,6 +2,8 @@
 
 Een command line applicatie om atleten, wedstrijden en resultaten uit de atletiek op te zoeken en aan te passen. De gegevens worden opgeslagen in een SQLite-database.
 
+Doel: een atletiekclub kan met deze tool de resultaten van de ingeschreven atleten bijhouden. De trainer kan direct de persoonlijke records en ranglijst per discipline opvragen, waardoor hij/zij gerichtere oefeningen kan geven. De resultaten kunnen ook als Excel-rapport worden geëxporteerd, wat alles overzichtelijk maakt.
+
 ## Functionaliteiten
 
 **Atleten**
